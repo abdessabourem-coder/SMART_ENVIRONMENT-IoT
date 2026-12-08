@@ -1,0 +1,127 @@
+
+services:
+  # MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: smartenv_mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/passwordfile:/mosquitto/config/passwordfile:ro
+      - mosquitto_data:/mosquitto/data
+    networks:
+      - smartenv_network
+
+  # FastAPI + Dashboard
+  backend:
+    build: .
+    container_name: smartenv_backend
+    restart: unless-stopped
+    command: >
+      sh -c "python -m backend.seed &&
+             python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+    env_file:
+      - path: .env.docker
+        format: raw
+    environment:
+      MQTT_BROKER: mosquitto
+      DATABASE_URL: sqlite:///./database/smart_environment.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - smartenv_db:/app/database
+    depends_on:
+      mosquitto:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - smartenv_network
+
+  # MQTT Handler
+  mqtt_handler:
+    build: .
+    container_name: smartenv_mqtt_handler
+    restart: unless-stopped
+    command: python -m backend.mqtt_handler
+    env_file:
+      - path: .env.docker
+        format: raw
+    environment:
+      MQTT_BROKER: mosquitto
+      DATABASE_URL: sqlite:///./database/smart_environment.db
+    volumes:
+      - smartenv_db:/app/database
+    depends_on:
+      mosquitto:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    networks:
+      - smartenv_network
+
+  # Edge Gateway
+  gateway:
+    build: .
+    container_name: smartenv_gateway
+    restart: unless-stopped
+    command: python -m gateway.edge
+    env_file:
+      - path: .env.docker
+        format: raw
+    environment:
+      MQTT_BROKER: mosquitto
+    depends_on:
+      - mosquitto
+    networks:
+      - smartenv_network
+
+  # Sensors Simulator
+  sensors:
+    build: .
+    container_name: smartenv_sensors
+    restart: unless-stopped
+    command: python -m simulator.sensors
+    env_file:
+      - path: .env.docker
+        format: raw
+    environment:
+      MQTT_BROKER: mosquitto
+    depends_on:
+      - mosquitto
+    networks:
+      - smartenv_network
+
+  # Actuators Simulator
+  actuators:
+    build: .
+    container_name: smartenv_actuators
+    restart: unless-stopped
+    command: python -m simulator.actuators
+    env_file:
+      - path: .env.docker
+        format: raw
+    environment:
+      MQTT_BROKER: mosquitto
+    depends_on:
+      - mosquitto
+    networks:
+      - smartenv_network
+
+volumes:
+  mosquitto_data:
+  smartenv_db:
+
+networks:
+  smartenv_network:
+    driver: bridge

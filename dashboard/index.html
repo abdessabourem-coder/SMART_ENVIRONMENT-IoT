@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART_ENVIRONMENT | Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-logo">SE</div>
+                <div>
+                    <h2>SMART_ENV</h2>
+                    <span>IoT Platform</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">
+                    Overview
+                </a>
+
+                <a href="#rooms" class="nav-link">
+                    Rooms Monitoring
+                </a>
+
+                <a href="#history" class="nav-link">
+                    Environmental History
+                </a>
+
+                <a href="#alerts" class="nav-link">
+                    Alerts
+                </a>
+
+                <a href="#commands" class="nav-link">
+                    Command History
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="connection-dot"></span>
+                System Monitoring
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <h1>Smart Environment Dashboard</h1>
+                    <p>Real-time environmental monitoring</p>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="lastUpdate">Waiting for data...</span>
+                    <button id="logoutButton">Logout</button>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="overview">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Global system status</p>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <article class="overview-card">
+                        <span>Total Rooms</span>
+                        <h2 id="totalRooms">--</h2>
+                        <p>Monitored rooms</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <span>Recent Alerts</span>
+                        <h2 id="totalAlerts">--</h2>
+                        <p>Latest recorded alerts</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <span>Ventilation ON</span>
+                        <h2 id="activeActuators">--</h2>
+                        <p>Active actuators</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <span>Measurements</span>
+                        <h2 id="totalMeasurements">--</h2>
+                        <p>Recent measurements</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ROOMS -->
+            <section id="rooms">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Rooms Monitoring</h2>
+                        <p>Environmental conditions by room</p>
+                    </div>
+                </div>
+
+                <div id="roomsContainer" class="rooms-grid">
+                    <p>Loading rooms...</p>
+                </div>
+
+            </section>
+
+            <!-- ENVIRONMENTAL HISTORY -->
+            <section id="history">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Environmental History</h2>
+                        <p>Historical measurements by room</p>
+                    </div>
+                </div>
+
+                <div class="history-filter">
+                    <label for="historyRoom">Select Room:</label>
+
+                    <select id="historyRoom">
+                        <option value="room_A">Salle A</option>
+                        <option value="room_B">Salle B</option>
+                        <option value="room_C">Salle C</option>
+                    </select>
+                </div>
+
+                <div class="charts-grid">
+
+                    <article class="chart-card">
+                        <h3>Temperature History</h3>
+                        <p>Temperature in °C</p>
+                        <div class="chart-wrapper">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="chart-card">
+                        <h3>Humidity History</h3>
+                        <p>Humidity in %</p>
+                        <div class="chart-wrapper">
+                            <canvas id="humidityChart"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="chart-card">
+                        <h3>CO₂ History</h3>
+                        <p>CO₂ concentration in ppm</p>
+                        <div class="chart-wrapper">
+                            <canvas id="co2Chart"></canvas>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ALERTS -->
+            <section id="alerts">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Alerts</h2>
+                        <p>Latest environmental events</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room</th>
+                                <th>Message</th>
+                                <th>Severity</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alertsTable">
+                            <tr>
+                                <td colspan="4">Loading alerts...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- COMMAND HISTORY -->
+            <section id="commands">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Command History</h2>
+                        <p>Actuator state changes</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room</th>
+                                <th>Actuator</th>
+                                <th>Action</th>
+                                <th>Mode</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="commandsTable">
+                            <tr>
+                                <td colspan="5">Loading commands...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                SMART_ENVIRONMENT — IoT Monitoring Platform
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="/static/js/app.js"></script>
+
+</body>
+</html>
