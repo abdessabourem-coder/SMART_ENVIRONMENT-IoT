@@ -1,0 +1,27 @@
+﻿smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | Etat        : CRITICAL
+smartenv_gateway       | Commande    : VENTILATION ON
+smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | Commande    : VENTILATION OFF
+smartenv_gateway       | Etat        : CRITICAL
+smartenv_gateway       | Commande    : VENTILATION ON
+smartenv_gateway       | Etat        : CRITICAL
+smartenv_gateway       | Commande    : VENTILATION ON
+smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | Commande    : VENTILATION OFF
+smartenv_gateway       | Etat        : CRITICAL
+smartenv_gateway       | CO2         : 600 ppm
+smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | CO2         : 1800 ppm
+smartenv_gateway       | Etat        : CRITICAL
+smartenv_gateway       | CO2         : 1800 ppm
+smartenv_gateway       | Commande    : VENTILATION ON
+smartenv_gateway       | CO2         : 600 ppm
+smartenv_gateway       | Etat        : NORMAL
+smartenv_gateway       | CO2         : 600 ppm
+smartenv_gateway       | Commande    : VENTILATION OFF
+smartenv_mqtt_handler  | CO2            : 600 ppm
+smartenv_mqtt_handler  | CO2            : 1800 ppm
+smartenv_mqtt_handler  | CO2            : 600 ppm
